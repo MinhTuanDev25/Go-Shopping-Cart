@@ -24,6 +24,7 @@ func RegisterRoutes(r *gin.Engine, routes ...Route) {
 	rateLimiterLogger := utils.NewLoggerWithPath(rateLimiterPath, "warning")
 	r.Use(
 		middleware.RateLimiterMiddleware(rateLimiterLogger),
+		middleware.CorsMiddleware(),
 		middleware.TraceMiddleware(),
 		middleware.LoggerMiddleware(httpLogger),
 		middleware.RecoveryMiddleware(recoveryLogger),
@@ -38,4 +39,11 @@ func RegisterRoutes(r *gin.Engine, routes ...Route) {
 	for _, route := range routes {
 		route.Register(v1api)
 	}
+
+	r.NoRoute(func(c *gin.Context) {
+		c.JSON(404, gin.H{
+			"error": "Route not found",
+			"path":  c.Request.URL.Path,
+		})
+	})
 }
