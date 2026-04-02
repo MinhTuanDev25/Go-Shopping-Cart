@@ -33,6 +33,28 @@ services:
     networks:
       - app-networks
 
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus
+    volumes:
+      - ./system/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+    ports:
+       - "9090:9090"
+    networks:
+      - app-networks
+    
+  grafana:
+    image: grafana/grafana-oss:latest
+    container_name: grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    networks:
+      - app-networks
+    depends_on:
+      - prometheus
+
 volumes:
   pgdata:
   redis-data:

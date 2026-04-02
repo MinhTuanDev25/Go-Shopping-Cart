@@ -5,6 +5,7 @@ import (
 	"go-shopping-cart/internal/config"
 	"go-shopping-cart/internal/db"
 	"go-shopping-cart/internal/db/sqlc"
+	"go-shopping-cart/internal/middleware"
 	"go-shopping-cart/internal/routes"
 	"go-shopping-cart/internal/validation"
 	"log"
@@ -16,6 +17,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/joho/godotenv"
+	"github.com/prometheus/client_golang/prometheus/promhttp"
 	"github.com/redis/go-redis/v9"
 )
 
@@ -42,6 +44,10 @@ func NewApplication(cfg *config.Config) *Application {
 	loadEnv()
 
 	r := gin.Default()
+
+	// Prometheus metrics endpoint (must be added before ApiKey/Auth middlewares)
+	middleware.PrometheusInit()
+	r.GET("/metrics", gin.WrapH(promhttp.Handler()))
 
 	if err := db.InitDB(); err != nil {
 		log.Fatalf("unable to connnect to db: %v", err)
