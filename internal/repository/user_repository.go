@@ -37,6 +37,7 @@ func (ur *SqlUserRepository) GetAll(ctx context.Context, search, orderBy, sort s
 		users []sqlc.User
 		err   error
 	)
+
 	switch {
 	case orderBy == "user_id" && sort == "asc":
 		users, err = ur.db.ListUsersIdAsc(ctx, sqlc.ListUsersIdAscParams{
