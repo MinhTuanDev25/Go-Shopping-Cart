@@ -42,6 +42,7 @@ func (uh *UserHandler) GetAllUsers(ctx *gin.Context) {
 
 func (uh *UserHandler) CreateUser(ctx *gin.Context) {
 	var input v1dto.CreateUserInput
+
 	if err := ctx.ShouldBindJSON(&input); err != nil {
 		utils.ResponseValidator(ctx, validation.HandleValidationErrors(err))
 		return
