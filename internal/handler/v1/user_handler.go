@@ -63,6 +63,7 @@ func (uh *UserHandler) CreateUser(ctx *gin.Context) {
 
 func (uh *UserHandler) GetUserByUUID(ctx *gin.Context) {
 	var params v1dto.GetUserByUuidParam
+
 	if err := ctx.ShouldBindUri(&params); err != nil {
 		utils.ResponseValidator(ctx, validation.HandleValidationErrors(err))
 		return
