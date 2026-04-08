@@ -3,6 +3,8 @@ package v1routes
 import (
 	v1handler "go-shopping-cart/internal/handler/v1"
 
+	"github.com/prometheus/client_golang/prometheus/promhttp"
+
 	"github.com/gin-gonic/gin"
 )
 
@@ -27,5 +29,6 @@ func (ur *UserRoutes) Register(r *gin.RouterGroup) {
 		users.DELETE("/:uuid/trash", ur.handler.DeleteUser)
 		users.DELETE("/:uuid", ur.handler.SoftDeleteUser)
 		users.PUT("/:uuid/restore", ur.handler.RestoreUser)
+		users.GET("/metrics", gin.WrapH(promhttp.Handler()))
 	}
 }

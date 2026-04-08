@@ -30,6 +30,7 @@ func RegisterRoutes(r *gin.Engine, routes ...Route) {
 		middleware.RecoveryMiddleware(recoveryLogger),
 		middleware.ApiKeyMiddleware(),
 		middleware.AuthMiddleware(),
+		middleware.TrackMetrics(),
 	)
 
 	r.Use(gzip.Gzip(gzip.DefaultCompression))
